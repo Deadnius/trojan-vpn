@@ -1,0 +1,20 @@
+version: "3.8"
+services:
+  nginx:
+    image: nginx:stable
+    container_name: trojan-nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./www:/var/www/html:ro
+
+  trojan-go:
+    image: teddysun/trojan-go:latest
+    container_name: trojan-go
+    restart: always
+    network_mode: "host"
+    volumes:
+      - ./config.json:/etc/trojan-go/config.json:ro
+      - /etc/trojan-go:/etc/trojan-go:ro

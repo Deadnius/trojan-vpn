@@ -1,0 +1,25 @@
+{
+  "run_type": "server",
+  "local_addr": "0.0.0.0",
+  "local_port": 443,
+
+  "password": [
+    "${TROJAN_PASSWORD}"
+  ],
+
+  "ssl": {
+    "cert": "/etc/trojan-go/server.crt",
+    "key": "/etc/trojan-go/server.key",
+    "sni": "${DOMAIN}"
+  },
+
+  "websocket": {
+    "enabled": true,
+    "path": "/ws",
+    "host": "${DOMAIN}"
+  },
+
+  "udp": true,
+  "disable_http_check": true,
+  "log_level": 2
+}
